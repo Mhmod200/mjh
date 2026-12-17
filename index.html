@@ -120,7 +120,7 @@ var audio = null, playing = false, entered = false;
 function playMusic(){
   if(!SONG){ return; }
   try{
-    if(!audio){ audio = preaudio; audio.loop = true; }
+    if(!audio){ audio = new audio(song); audio.loop = true; }
     var p = audio.play();
     if(p && p.catch){ p.catch(function(){ console.log('الأغنية مش شغالة، اتأكد من الاسم أو الرابط: ' + SONG); }); }
     playing = true;
