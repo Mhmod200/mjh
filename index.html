@@ -114,13 +114,13 @@ var SONG = 'song.mp3.mp3';
 var START_DATE = 'م6-11-7';
 
 /* ================================================================ */
-
+var preaudio = new audio(song); preaudio.preload = 'auto';
 var audio = null, playing = false, entered = false;
 
 function playMusic(){
   if(!SONG){ return; }
   try{
-    if(!audio){ audio = new Audio(SONG); audio.loop = true; }
+    if(!audio){ audio = preaudio; audio.loop = true; }
     var p = audio.play();
     if(p && p.catch){ p.catch(function(){ console.log('الأغنية مش شغالة، اتأكد من الاسم أو الرابط: ' + SONG); }); }
     playing = true;
