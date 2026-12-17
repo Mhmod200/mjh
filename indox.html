@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لـ بوسي ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#2b0a1f,#5a0f3a,#2b0a1f,#7a1250);background-attachment:fixed;color:#fff;min-height:100vh;overflow-x:hidden}
+
+#intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:50;background:radial-gradient(circle at center,#7a1250,#1d0614);transition:opacity 1s}
+.big-heart{font-size:5.5rem;animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+#intro h1{font-size:2rem;margin:10px 0;text-shadow:0 0 20px #ff4d94}
+#intro p{opacity:.85;margin-bottom:30px;font-size:1.1rem}
+#enterBtn{border:none;padding:16px 36px;font-size:1.25rem;font-weight:700;font-family:inherit;color:#fff;cursor:pointer;border-radius:50px;background:linear-gradient(45deg,#ff2e7e,#ff7eb3);box-shadow:0 0 25px #ff2e7e}
+
+#main{display:none;position:relative;z-index:2;padding:30px 15px 90px}
+header{text-align:center;margin-bottom:20px}
+header h1{font-size:2.8rem;color:#ffb3d1;text-shadow:0 0 20px #ff2e7e}
+#typing{min-height:60px;font-size:1.2rem;line-height:2;margin-top:10px;color:#ffe3ef}
+
+.slider{position:relative;max-width:420px;height:560px;margin:20px auto;border-radius:24px;overflow:hidden;border:4px solid #ff7eb3;box-shadow:0 0 35px rgba(255,46,126,.7);background:#3a0a28}
+.slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.4s,transform 6s linear}
+.slider img.active{opacity:1;transform:scale(1)}
+.dots{position:absolute;bottom:10px;width:100%;text-align:center;z-index:3}
+.dots i{display:inline-block;width:8px;height:8px;margin:0 3px;border-radius:50%;background:rgba(255,255,255,.4)}
+.dots i.on{background:#ff2e7e;box-shadow:0 0 8px #ff2e7e}
+
+.counter{max-width:650px;margin:30px auto;text-align:center;font-size:1.2rem;color:#ffd0e3}
+.counter b{display:block;font-size:2.6rem;color:#ff6fa8;text-shadow:0 0 15px #ff2e7e}
+.card{max-width:650px;margin:25px auto;padding:24px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,150,200,.3);line-height:2.1;text-align:center;font-size:1.15rem}
+h2{text-align:center;margin:45px 0 18px;color:#ff9ccb;font-size:1.8rem}
+.gallery{max-width:900px;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.gallery img{width:100%;height:240px;object-fit:cover;border-radius:16px;border:3px solid #ff7eb3;cursor:pointer;box-shadow:0 0 15px rgba(255,46,126,.5)}
+
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:15px}
+#lightbox img{max-width:100%;max-height:90vh;border-radius:16px;border:3px solid #ff7eb3}
+
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.hearts span{position:absolute;bottom:-40px;animation:fly linear forwards}
+@keyframes fly{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+.burst{position:fixed;z-index:200;pointer-events:none;font-size:26px;animation:burst 1.4s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(1.5);opacity:0}}
+
+#musicBtn{position:fixed;bottom:18px;left:18px;z-index:60;width:54px;height:54px;border-radius:50%;border:none;font-size:1.5rem;background:#ff2e7e;color:#fff;cursor:pointer;box-shadow:0 0 18px #ff2e7e;display:none}
+footer{text-align:center;margin-top:40px;font-size:1.4rem;color:#ffb3d1}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="big-heart">💖</div>
+  <h1>في حاجة مستنياكي يا بوسي...</h1>
+  <p>هدية صغيرة من قلب كبير ✨</p>
+  <button id="enterBtn" type="button">اضغطي هنا يا أحلى قلب 💕</button>
+</div>
+
+<div class="hearts" id="hearts"></div>
+<button id="musicBtn" type="button">🎵</button>
+<div id="lightbox"><img id="lbImg" src=""></div>
+<div id="main">
+  <header>
+    <h1>بوسي ❤️</h1>
+    <div id="typing"></div>
+  </header>
+
+  <div class="slider" id="slider"><div class="dots" id="dots"></div></div>
+
+  <div class="counter">بحبك من<b id="days">0</b>يوم... وهكمل العمر كله 💞</div>
+
+  <div class="card">يا بوسي، إنتي مش مجرد حد في حياتي... إنتي الحاجة الحلوة اللي بتخلي كل يوم يستاهل 🌹</div>
+  <div class="card">ضحكتك بتنوّر الدنيا، وعيونك لما بتبصلي بنسى كل التعب اللي في الدنيا ✨</div>
+  <div class="card">وجودك جنبي أمان، وصوتك راحة، وحبك أحلى هدية ربنا رزقني بيها 💍❤️</div>
+
+  <h2>🌸 صورك اللي بحبها 🌸</h2>
+  <div class="gallery" id="gallery"></div>
+
+  <div class="card" style="margin-top:45px">بحبك يا بوسي... النهارده وبكرة وكل يوم، وهفضل أحبك أكتر كل ما الأيام تعدي 💖<br>إنتي حلمي وحياتي وأحلى حاجة فيها 🥰</div>
+  <footer>♾️ بحبك يا بوسي ♾️</footer>
+</div>
+
+<script>
+/* ==================== إعداداتك (عدّل هنا بس) ==================== */
+
+// أسماء الصور: اكتب اسم كل صورة بين علامتين تنصيص وافصل بينهم بفاصلة
+// مثال: var PHOTOS = ['a.jpg','b.jpg','c.png'];
+var PHOTOS = [
+    '1.jpg.jpg',
+    '2.jpg.jpg',
+    '3.jpg.jpg',
+    '4.jpg.jpg',
+  
+    '5.jpg.jpg',
+    '6.jpg.jog',
+    '7.jpg.jpg',
+    '8.jpg.jpg',
+    '9.jpg.jpg',
+    '10.jpg.jpg',
+    '11.jpg.jpg',
+    '12.jpg.jpg',
+    '13.jpg.jpg',
+    '14.jpg.jpg',
+    '15.jpg.jpg',
+    '16.jpg.jpg'
+
+
+];
+
+// الأغنية: اكتب اسم الملف (مثال: 'song.mp3') أو رابط مباشر لملف صوت
+var SONG = 'song.mp3.mp3';
+
+// تاريخ بداية الحب (سنة-شهر-يوم)
+var START_DATE = 'م6-11-7';
+
+/* ================================================================ */
+
+var audio = null, playing = false, entered = false;
+
+function playMusic(){
+  if(!SONG){ return; }
+  try{
+    if(!audio){ audio = new Audio(SONG); audio.loop = true; }
+    var p = audio.play();
+    if(p && p.catch){ p.catch(function(){ console.log('الأغنية مش شغالة، اتأكد من الاسم أو الرابط: ' + SONG); }); }
+    playing = true;
+    document.getElementById('musicBtn').textContent = '🎵';
+  }catch(e){ console.log(e); }
+}
+function pauseMusic(){
+  if(audio){ audio.pause(); }
+  playing = false;
+  document.getElementById('musicBtn').textContent = '🔇';
+}
+
+function enterSite(e){
+  if(entered) return;
+  entered = true;
+  playMusic(); // الأغنية أول حاجة في نفس الضغطة
+
+  var intro = document.getElementById('intro');
+  intro.style.opacity = '0';
+  setTimeout(function(){ intro.style.display = 'none'; }, 1000);
+  document.getElementById('main').style.display = 'block';
+  document.getElementById('musicBtn').style.display = 'block';
+  window.scrollTo(0,0);
+
+  try{ burst(e.clientX, e.clientY); }catch(x){}
+  try{ buildPhotos(); }catch(x){ console.log(x); }
+  try{ typeText(document.getElementById('typing'), 'إلى أجمل بوسي في الدنيا... من قلبي ليكي 💌'); }catch(x){}
+  try{ updateDays(); }catch(x){}
+}
+
+function buildPhotos(){
+  var slider = document.getElementById('slider'),
+      dotsEl = document.getElementById('dots'),
+      gallery = document.getElementById('gallery');
+  var slides = [], dots = [], cur = 0;
+  if(PHOTOS.length === 0){ return; }
+
+  PHOTOS.forEach(function(name){
+    var s = document.createElement('img'); s.src = name; slider.insertBefore(s, dotsEl); slides.push(s);
+    var d = document.createElement('i'); dotsEl.appendChild(d); dots.push(d);
+    var g = document.createElement('img'); g.src = name;
+    g.onclick = function(){
+      document.getElementById('lbImg').src = g.src;
+      document.getElementById('lightbox').style.display = 'flex';
+    };
+    gallery.appendChild(g);
+  });
+
+  function show(k){
+    for(var j = 0; j < slides.length; j++){
+      slides[j].className = (j === k) ? 'active' : '';
+      dots[j].className = (j === k) ? 'on' : '';
+    }
+  }
+  show(0);
+  if(slides.length > 1){
+    setInterval(function(){ cur = (cur + 1) % slides.length; show(cur); }, 4000);
+  }
+}
+
+function burst(x, y){
+  for(var i = 0; i < 24; i++){
+    var b = document.createElement('span'); b.className = 'burst';
+    b.textContent = ['❤️','💖','💕','🌹'][i % 4];
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+    var a = Math.random() * Math.PI * 2, r = 80 + Math.random() * 160;
+    b.style.setProperty('--x', Math.cos(a) * r + 'px');
+    b.style.setProperty('--y', Math.sin(a) * r + 'px');
+    document.body.appendChild(b);
+    (function(el){ setTimeout(function(){ el.remove(); }, 1500); })(b);
+  }
+}
+function typeText(el, text){
+  var i = 0;
+  (function t(){ if(i <= text.length){ el.textContent = text.slice(0, i++); setTimeout(t, 60); } })();
+}
+function updateDays(){
+  var d = Math.max(0, Math.floor((Date.now() - new Date(START_DATE)) / 86400000));
+  document.getElementById('days').textContent = d;
+}
+
+setInterval(function(){
+  var s = document.createElement('span');
+  s.textContent = ['❤️','💖','💕','💗','🌹','✨'][Math.floor(Math.random() * 6)];
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.fontSize = (14 + Math.random() * 26) + 'px';
+  s.style.animationDuration = (5 + Math.random() * 6) + 's';
+  document.getElementById('hearts').appendChild(s);
+  setTimeout(function(){ s.remove(); }, 11000);
+}, 400);
+
+document.getElementById('enterBtn').addEventListener('click', enterSite);
+document.getElementById('musicBtn').addEventListener('click', function(){ playing ? pauseMusic() : playMusic(); });
+document.addEventListener('click', function(e){
+  if(entered && e.target.id !== 'enterBtn'){ try{ burst(e.clientX, e.clientY); }catch(x){} }
+});
+</script>
+</body>
+</html>
